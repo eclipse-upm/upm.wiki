@@ -83,3 +83,56 @@ $ nano CmakeLists.txt
 ```
 
 2. Execute Step 2, 5 and 6 from the **Initial Setup**
+
+# Building Docker images locally
+
+If you don't want to use the Docker Images already published in [Docker Hub](https://hub.docker.com/r/dnoliver/), you can also build the images in your development host. This is useful when you need to make changes to the Docker build environment as well, like installing new versions of Android NDK or Android Things Native library. The step by step process to achieve this is:
+
+1. Clone **dnoliver/iot-devkit-docker** repository:
+```bash
+$ cd /home/user
+$ git clone https://github.com/dnoliver/iot-devkit-docker.git
+```
+
+2. Do any modifications to the Dockerfiles for Base Docker Image, or the specific Android Docker Image:
+```bash
+$ cd /home/user/iot-devkit-docker
+
+# Base Mraa Image
+$ nano mraa/Dockerfile.base
+
+# Base Upm Image
+$ nano upm/Dockerfile.base
+
+# Android Mraa Image
+$ nano mraa/Dockerfile.android
+
+# Android Upm Image
+$ nano upm/Dockerfile.android
+```
+
+3. Build the new image, including the updated configuration from step 2:
+```bash
+$ cd /home/user/iot-devkit-docker
+
+# Build Mraa Images
+$ docker-compose build mraa-base
+$ docker-compose build mraa-android
+
+# Build Upm Images
+$ docker-compose build upm-base
+$ docker-compose build upm-android
+
+# You just need to build what you modify! it is not required to build everything from scratch. 
+```
+
+4. Now you have the required Docker images in your local registry. You can use them to execute the **Initial Setup** or **Updating Mraa code for upm builds** process.
+```bash
+$ docker images 
+
+REPOSITORY                TAG                      IMAGE ID            CREATED             SIZE
+dnoliver/upm-base         latest                   ab8a76968e0b        seconds ago         1.726 GB
+dnoliver/upm-android      latest                   2b55de66d20f        seconds ago         4.418 GB
+dnoliver/mraa-base        latest                   75cb2d5f7c92        seconds ago         1.726 GB
+dnoliver/mraa-android     latest                   4bc00da25086        seconds ago         4.418 GB
+```
