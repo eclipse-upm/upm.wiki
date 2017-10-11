@@ -33,7 +33,7 @@ $ cd upm
 ```yaml
   android:
     extends: java
-    image: dnoliver/upm-android
+    image: inteliotdevkit/upm-android
     environment:
       - BUILDTESTS=OFF
     command: bash -c "./scripts/build-android.sh"
@@ -86,17 +86,17 @@ $ nano CmakeLists.txt
 
 # Building Docker images locally
 
-If you don't want to use the Docker Images already published in [Docker Hub](https://hub.docker.com/r/dnoliver/), you can also build the images in your development host. This is useful when you need to make changes to the Docker build environment as well, like installing new versions of Android NDK or Android Things Native library. The step by step process to achieve this is:
+If you don't want to use the Docker Images already published in [Docker Hub](https://hub.docker.com/r/inteliotdevkit/), you can also build the images in your development host. This is useful when you need to make changes to the Docker build environment as well, like installing new versions of Android NDK or Android Things Native library. The step by step process to achieve this is:
 
-1. Clone **dnoliver/iot-devkit-docker** repository:
+1. Clone **inteliotdevkit/docker-image-builders** repository:
 ```bash
 $ cd /home/user
-$ git clone https://github.com/dnoliver/iot-devkit-docker.git
+$ git clone https://github.com/intel-iot-devkit/docker-image-builders.git
 ```
 
 2. Do any modifications to the Dockerfiles for Base Docker Image, or the specific Android Docker Image:
 ```bash
-$ cd /home/user/iot-devkit-docker
+$ cd /home/user/docker-image-builders
 
 # Base Mraa Image
 $ nano mraa/Dockerfile.base
@@ -113,7 +113,7 @@ $ nano upm/Dockerfile.android
 
 3. Build the new image, including the updated configuration from step 2:
 ```bash
-$ cd /home/user/iot-devkit-docker
+$ cd /home/user/docker-image-builders
 
 # Build Mraa Images
 $ docker-compose build mraa-base
@@ -130,9 +130,9 @@ $ docker-compose build upm-android
 ```bash
 $ docker images 
 
-REPOSITORY                TAG                      IMAGE ID            CREATED             SIZE
-dnoliver/upm-base         latest                   ab8a76968e0b        seconds ago         1.726 GB
-dnoliver/upm-android      latest                   2b55de66d20f        seconds ago         4.418 GB
-dnoliver/mraa-base        latest                   75cb2d5f7c92        seconds ago         1.726 GB
-dnoliver/mraa-android     latest                   4bc00da25086        seconds ago         4.418 GB
+REPOSITORY                      TAG                      IMAGE ID            CREATED             SIZE
+inteliotdevkit/upm-base         latest                   ab8a76968e0b        seconds ago         1.726 GB
+inteliotdevkit/upm-android      latest                   2b55de66d20f        seconds ago         4.418 GB
+inteliotdevkit/mraa-base        latest                   75cb2d5f7c92        seconds ago         1.726 GB
+inteliotdevkit/mraa-android     latest                   4bc00da25086        seconds ago         4.418 GB
 ```
